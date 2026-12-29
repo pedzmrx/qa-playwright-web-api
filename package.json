@@ -1,0 +1,19 @@
+{
+  "name": "qa-playwright-web-api",
+  "version": "1.0.0",
+  "description": "Projeto completo de QA Web + API com Playwright e TypeScript, seguindo documentação real de mercado (Plano de Testes, Mapa Mental, Caixa-Preta, Azure Test Plans CSV, BDD/Gherkin, Bug Reports e CI/CD).",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:web": "playwright test --project=web",
+    "test:api": "playwright test --project=api",
+    "test:headed": "playwright test --project=web --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
