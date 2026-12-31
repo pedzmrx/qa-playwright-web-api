@@ -1,0 +1,55 @@
+ID,Work Item Type,Title,Test Step,Step Action,Step Expected,Priority,Tags
+,Test Case,[Login/Web] Autenticar usuário com credenciais válidas,,,,1,smoke; web; login; positivo
+,,,1,"Acessar https://automationexercise.com/login (Pré-condição: usuário deslogado; conta QA válida configurada em ambiente)","Tela carregada exibindo o bloco 'Login to your account' com campos Email Address, Password e botão Login",,
+,,,2,"Preencher Email Address com a conta QA válida e Password com a senha correspondente","Campos preenchidos e senha mascarada (type=password)",,
+,,,3,"Clicar no botão Login","Redireciona para / exibindo 'Logged in as <Nome>' e link 'Logout'",,
+,Test Case,[Login/Web] Bloquear login com senha incorreta para e-mail cadastrado,,,,1,web; login; negativo; seguranca
+,,,1,"Acessar https://automationexercise.com/login (Pré-condição: usuário deslogado; conta qa.existente@teste.com cadastrada)","Bloco 'Login to your account' exibido",,
+,,,2,"Preencher Email Address com qa.existente@teste.com e Password com SenhaErrada123","Campos preenchidos com senha mascarada",,
+,,,3,"Clicar no botão Login","Permanece em /login e exibe 'Your email or password is incorrect!'",,
+,Test Case,[Login/Web] Bloquear login com e-mail não cadastrado,,,,2,web; login; negativo
+,,,1,"Acessar https://automationexercise.com/login (Pré-condição: usuário deslogado)","Bloco 'Login to your account' exibido",,
+,,,2,"Preencher Email Address com nao.existe.qa999@teste.com e Password com Qualquer123","Campos preenchidos com senha mascarada",,
+,,,3,"Clicar no botão Login","Permanece em /login e exibe 'Your email or password is incorrect!'",,
+,Test Case,[Login/Web] Validar obrigatoriedade e formato de e-mail no Login,,,,2,web; login; negativo; validacao
+,,,1,"Acessar https://automationexercise.com/login (Pré-condição: usuário deslogado)","Bloco 'Login to your account' exibido",,
+,,,2,"Testar combinações: (a) email vazio / Qualquer123; (b) qa.existente@teste.com / senha vazia; (c) pedro.teste.com / Qualquer123","Campos preenchidos conforme cada combinação",,
+,,,3,"Clicar no botão Login em cada combinação","Envio bloqueado pela validação nativa HTML5 permanecendo em /login",,
+,Test Case,[Signup/Web] Avançar para o cadastro completo com nome e e-mail inéditos,,,,1,smoke; web; signup; positivo
+,,,1,"Acessar https://automationexercise.com/login (Pré-condição: usuário deslogado; e-mail único inédito)","Bloco 'New User Signup!' exibido com Name, Email Address e botão Signup",,
+,,,2,"Preencher Name com 'Pedro QA' e Email Address com qa.<timestamp>@teste.com","Campos preenchidos corretamente",,
+,,,3,"Clicar no botão Signup","Redireciona para /signup exibindo 'ENTER ACCOUNT INFORMATION'",,
+,Test Case,[Signup/Web] Bloquear cadastro ao informar e-mail já existente,,,,2,web; signup; negativo
+,,,1,"Acessar https://automationexercise.com/login (Pré-condição: conta qa.existente@teste.com já cadastrada)","Bloco 'New User Signup!' exibido",,
+,,,2,"Preencher Name com 'Pedro QA' e Email Address com qa.existente@teste.com","Campos preenchidos corretamente",,
+,,,3,"Clicar no botão Signup","Permanece em /login e exibe 'Email Address already exist!'",,
+,Test Case,[Signup/Web] Validar obrigatoriedade formato e bordas do campo Name no Signup,,,,3,web; signup; negativo; bva
+,,,1,"Acessar https://automationexercise.com/login (Pré-condição: usuário deslogado)","Bloco 'New User Signup!' exibido",,
+,,,2,"Testar: (a) Name vazio / email-sem-arroba; (b) Name='   ' (só espaços) / e-mail inédito; (c) Name='A' / e-mail inédito","Campos exibem os valores testados",,
+,,,3,"Clicar no botão Signup","Em (a) validação HTML5 bloqueia; em (b) espera-se rejeitar só espaços; em (c) registrar comportamento real",,
+,Test Case,[API/Products] Consultar produto existente (ID 1) validando contrato e latência,,,,1,smoke; api; products; positivo; desempenho
+,,,1,"Enviar GET https://dummyjson.com/products/1 sem header Authorization","Resposta retorna HTTP 200 OK em até 1500 ms",,
+,,,2,"Validar campos do corpo JSON retornado","Contém id=1, title (string não vazia), price (number > 0) e category (string)",,
+,Test Case,[API/Products] Buscar produtos com termo existente (q=phone),,,,2,api; products; positivo
+,,,1,"Enviar GET https://dummyjson.com/products/search?q=phone","Resposta retorna HTTP 200 OK em até 1500 ms",,
+,,,2,"Validar lista de resultados no JSON","Campo total > 0 e array products contém ao menos 1 item",,
+,Test Case,[API/Products] Buscar produtos com termo inexistente,,,,3,api; products; positivo
+,,,1,"Enviar GET https://dummyjson.com/products/search?q=termoinexistente123xyz","Resposta retorna HTTP 200 OK",,
+,,,2,"Validar estrutura vazia do JSON","total === 0 e products retorna array vazio ([])",,
+,Test Case,[API/Products] Retornar 404 para ID inexistente (99999),,,,2,api; products; negativo
+,,,1,"Enviar GET https://dummyjson.com/products/99999","Resposta retorna HTTP 404 Not Found",,
+,,,2,"Validar corpo JSON de erro","Contém message 'Product with id ''99999'' not found' sem stack trace",,
+,Test Case,[API/Products] Validar fronteiras inválidas de ID (0 e -1),,,,2,api; products; negativo; bva
+,,,1,"Enviar GET https://dummyjson.com/products/0","Retorna HTTP 404 Not Found com message Product with id '0' not found",,
+,,,2,"Enviar GET https://dummyjson.com/products/-1","Retorna HTTP 404 Not Found com message Product with id '-1' not found",,
+,Test Case,[API/Auth] Bloquear acesso à rota /auth/me sem token de autenticação,,,,1,smoke; api; auth; seguranca; negativo
+,,,1,"Enviar GET https://dummyjson.com/auth/me sem header Authorization","Resposta retorna HTTP 401 Unauthorized",,
+,,,2,"Validar corpo JSON retornado","Contém message 'Access Token is required' e nenhum dado privado",,
+,Test Case,[API/Auth] Bloquear acesso à rota /auth/me com token inválido,,,,1,api; auth; seguranca; negativo
+,,,1,"Enviar GET https://dummyjson.com/auth/me com header Authorization: Bearer token-invalido","Resposta retorna HTTP 401 Unauthorized",,
+,,,2,"Validar corpo JSON retornado","Contém message 'Invalid/Expired Token!' e nenhum dado privado",,
+,Test Case,[API/Products] Criar novo produto enviando payload JSON válido,,,,1,smoke; api; products; positivo
+,,,1,"Enviar POST https://dummyjson.com/products/add com Content-Type application/json e body {title:'Smart TV 55',price:2500}","Resposta retorna HTTP 201 Created",,
+,,,2,"Validar campos ecoados no JSON","Retorna id numérico, title='Smart TV 55' e price=2500",,
+,Test Case,[API/Products] Validar comportamento ao enviar payload vazio ({}) no POST,,,,3,api; products; negativo; contrato
+,,,1,"Enviar POST https://dummyjson.com/products/add com Content-Type application/json e body {}","Idealmente retorna 400 Bad Request; registrar em BR-001 se a API mock aceitar com 201",,

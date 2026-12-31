@@ -26,9 +26,9 @@ A estrutura segue a ordem natural do ciclo de vida de testes (*STLC - Software T
 | **01** | [**Plano de Testes (Test Plan)**](./docs/Test-Plan.md) | `TP-001` | Escopo (*In-Scope* / *Out-of-Scope*), Matriz de Riscos, Critérios de Entrada/Saída e *Quality Gate*. | 🔵 Em revisão |
 | **02** | [**Mapa Mental de Cobertura**](./docs/Mind-Map.md) | `MM-001` | Mapeamento rápido dos 4 ramos (Caminho Feliz, Validações/Bordas, Erros e Segurança/UX) para Web e API. | 🔵 Em revisão |
 | **03** | [**Design de Caixa-Preta**](./docs/Black-Box-Design.md) | `BBD-001` | Partição de Equivalência (EP), Análise de Valor Limite (BVA) e Tabela de Decisão. | 🔵 Em revisão |
-| **04** | [**Caderno de Casos de Teste**](./docs/Test-Cases.md) | `TC-001` | Casos passo a passo (`1 Passo = 1 Esperado`) e Matriz de Rastreabilidade 100% fechada. | 🟡 Pendente |
-| **05** | [**Azure Test Plans (CSV)**](./docs/azure-test-plans.csv) | `AZ-001` | Planilha estruturada no formato nativo de importação do **Azure DevOps**. | 🟡 Pendente |
-| **06** | [**Especificações BDD (Gherkin)**](./docs/features/) | `BDD-001` | Arquivos `.feature` declarativos em português (`# language: pt`) com tags (`@smoke`, `@positivo`, `@negativo`). | 🟡 Pendente |
+| **04** | [**Caderno de Casos de Teste**](./docs/Test-Cases.md) | `TC-001` | Casos passo a passo (`1 Passo = 1 Esperado`) e Matriz de Rastreabilidade 100% fechada. | 🔵 Em revisão |
+| **05** | [**Azure Test Plans (CSV)**](./docs/azure-test-plans.csv) | `AZ-001` | Planilha estruturada no formato nativo de importação do **Azure DevOps**. | 🔵 Em revisão |
+| **06** | [**Especificações BDD (Gherkin)**](./docs/features/) | `BDD-001` | Arquivos `.feature` declarativos em português (`# language: pt`) com tags (`@smoke`, `@positivo`, `@negativo`). | 🔵 Em revisão |
 | **07** | [**Relatório de Defeitos (Bug Reports)**](./docs/Bug-Reports.md) | `BR-001` | Defeitos reais no padrão **Jira**, com *Severidade × Prioridade*, passos reproduzíveis e evidências. | 🟡 Pendente |
 
 ### Estrutura de Diretórios do Repositório
